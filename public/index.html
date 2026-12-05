@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TailYieldLP — Solana Concentrated LP Planner, OHLCV Backtester &amp; On-Chain Risk Workbench</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #162036;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --cyan: #38bdf8;
+      --purple: #a78bfa;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.11), transparent 34%),
+                  radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.11), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; }
+    .container { max-width: 1480px; margin: 0 auto; padding: 20px 26px 40px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 14px 20px; border-radius: 16px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 42px; height: 42px; }
+    .brand h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 13px; color: var(--muted); }
+    .top-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--panel-2); color: #e2e8f0;
+    }
+    .pill.green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .pill.cg { background: rgba(132, 204, 22, 0.14); border-color: rgba(132, 204, 22, 0.45); color: #bef264; }
+    .btn {
+      cursor: pointer; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22));
+      color: #fff; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: #38bdf8; transform: translateY(-1px); }
+    .btn.secondary { background: var(--panel-2); border-color: var(--border); color: #cbd5e1; }
+
+    .ticker-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+      margin-bottom: 18px;
+    }
+    .ticker-card {
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
+    }
+    .ticker-sym { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+    .ticker-price { font-size: 17px; font-weight: 800; margin-top: 2px; }
+    .pos { color: #34d399; }
+    .neg { color: #f87171; }
+
+    .main-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 1180px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(15, 23, 42, 0.88); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; min-width: 0;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 16.5px; font-weight: 800; color: #f8fafc; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    input, select {
+      background: #090f1d; color: #f8fafc; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; font-size: 13px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--cyan); }
+
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab-btn {
+      cursor: pointer; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      background: #0b1324; color: var(--muted); border: 1px solid var(--border);
+    }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.5); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; padding: 9px 8px; color: var(--muted); font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); vertical-align: middle; }
+    tr.pool-row { cursor: pointer; transition: background 0.12s; }
+    tr.pool-row:hover { background: rgba(56, 189, 248, 0.08); }
+    tr.pool-row.selected { background: rgba(16, 185, 129, 0.13); }
+
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .badge.safe { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge.mod { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge.high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .badge.t22 { background: rgba(167, 139, 250, 0.2); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.45); }
+
+    .controls-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .ctrl label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .ctrl input, .ctrl select { width: 100%; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+    }
+    .kpi .k-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 3px; }
+    .kpi .k-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+
+    .risk-alert {
+      padding: 11px 14px; border-radius: 11px; margin-bottom: 14px; font-size: 12.5px;
+      background: rgba(239, 68, 68, 0.13); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca;
+    }
+    .risk-ok {
+      padding: 10px 14px; border-radius: 11px; margin-bottom: 14px; font-size: 12.5px;
+      background: rgba(16, 185, 129, 0.11); border: 1px solid rgba(16, 185, 129, 0.35); color: #d1fae5;
+    }
+
+    .chart-box {
+      background: #080d1a; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .tx-output {
+      margin-top: 10px; padding: 12px; border-radius: 10px; background: #060a14;
+      border: 1px solid var(--border); font-size: 12px; color: #93c5fd; word-break: break-all;
+    }
+    .footer {
+      margin-top: 12px; padding: 14px 20px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/logo.svg" alt="TailYieldLP Logo" />
+        <div>
+          <h1>TailYieldLP <span style="font-weight:500;color:#38bdf8;font-size:15px;">· Solana Long-Tail LP &amp; Tokenized-Asset Risk Desk</span></h1>
+          <div class="sub">Concentrated Liquidity Planner, Survivorship-Aware OHLCV Backtester &amp; On-Chain SPL/Token-2022 Guard</div>
+        </div>
+      </div>
+      <div class="top-badges">
+        <a href="https://www.coingecko.com/" target="_blank" rel="noopener" class="pill cg">Data powered by CoinGecko ↗</a>
+        <span id="slotBadge" class="pill green mono">Solana Mainnet: connecting...</span>
+        <button id="connectWalletBtn" class="btn">Connect Solana Wallet</button>
+      </div>
+    </header>
+
+    <section id="tickerStrip" class="ticker-strip"></section>
+
+    <div class="main-grid">
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">1. Cross-DEX Solana Pool &amp; Tokenized-Stock Comparator</div>
+              <div class="card-sub">Compares Raydium CLMM, Orca Whirlpools &amp; Meteora DLMM across Crypto, xStocks (NVDAx/SPYx) &amp; Long-Tail anomalies</div>
+            </div>
+            <span id="dataSourceBadge" class="pill mono" style="font-size:11px;">Loading...</span>
+          </div>
+
+          <div class="search-row">
+            <input id="searchInput" type="text" placeholder="Search any Solana token or pool (e.g. SOL, NVDAx, SPYx, JUP)..." style="flex:1;min-width:220px;" />
+            <button id="searchBtn" class="btn">Search CoinGecko Pools</button>
+            <button id="resetPoolsBtn" class="btn secondary">Curated 8</button>
+          </div>
+
+          <div class="filter-tabs" id="categoryTabs">
+            <button class="tab-btn active" data-cat="ALL">All Pools</button>
+            <button class="tab-btn" data-cat="Blue-Chip Crypto">Blue-Chip Crypto</button>
+            <button class="tab-btn" data-cat="Tokenized Stocks (RWA)">Tokenized Stocks (xStocks)</button>
+            <button class="tab-btn" data-cat="Long-Tail Trap Case">Phantom-TVL Trap Demo</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pool &amp; DEX</th>
+                  <th>Spot USD</th>
+                  <th>Reported vs Effective TVL</th>
+                  <th>24h Vol &amp; Fee</th>
+                  <th>On-Chain SPL Audit</th>
+                  <th>Tail Risk</th>
+                </tr>
+              </thead>
+              <tbody id="poolTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">3. Live Solana Mainnet Wallet &amp; Unsigned LP Intent Transaction</div>
+              <div class="card-sub">Inspect SPL + Token-2022 balances on Solana Mainnet or stage an unsigned LP range transaction &amp; Solana Blink</div>
+            </div>
+          </div>
+          <div class="search-row">
+            <input id="walletInput" class="mono" type="text" value="5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1" style="flex:1;" />
+            <button id="inspectWalletBtn" class="btn secondary">Inspect On-Chain Wallet</button>
+            <button id="buildTxBtn" class="btn">Build Unsigned Solana Tx</button>
+          </div>
+          <div id="walletResultBox" class="tx-output mono">Click "Inspect On-Chain Wallet" or "Build Unsigned Solana Tx" to query live Solana Mainnet-Beta RPC.</div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="plannerTitle">2. Concentrated LP Planner &amp; Real OHLCV Backtester</div>
+              <div class="card-sub" id="plannerSub">Select any Solana pool on the left to simulate fee income vs impermanent loss &amp; slippage</div>
+            </div>
+            <a href="https://www.coingecko.com/" target="_blank" rel="noopener" style="font-size:12px;color:#bef264;font-weight:700;">Data powered by CoinGecko ↗</a>
+          </div>
+
+          <div id="riskBanner" class="risk-ok">Initializing on-chain SPL Mint &amp; Phantom-TVL diagnostics...</div>
+
+          <div class="controls-grid">
+            <div class="ctrl">
+              <label>Capital (USD)</label>
+              <input id="capitalInput" type="number" min="50" step="100" value="5000" />
+            </div>
+            <div class="ctrl">
+              <label>Range Preset</label>
+              <select id="bandPresetSelect">
+                <option value="0.05">Tight (±5%)</option>
+                <option value="0.12" selected>Balanced (±12%)</option>
+                <option value="0.25">Wide (±25%)</option>
+                <option value="0.60">Defensive (±60%)</option>
+                <option value="custom">Custom [Pa, Pb]</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label>Lower Price ($)</label>
+              <input id="lowerPriceInput" type="number" step="any" value="52.00" />
+            </div>
+            <div class="ctrl">
+              <label>Upper Price ($)</label>
+              <input id="upperPriceInput" type="number" step="any" value="68.00" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <button id="runBacktestBtn" class="btn" style="flex:1;">Run Historical OHLCV Backtest &amp; Recompute Risk</button>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;">
+              <span>Historical Equity Curve: <b style="color:#10b981;">Concentrated LP (Principal + Fees)</b> vs <b style="color:#38bdf8;">HODL Benchmark</b></span>
+              <span id="ohlcvSourceLabel" class="mono"></span>
+            </div>
+            <div id="equitySvgWrap"></div>
+          </div>
+
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#e2e8f0;">Multi-Band Regime Comparison (Same Historical Candles &amp; Slippage Assumptions)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Range Band</th>
+                  <th>Cap. Eff.</th>
+                  <th>Time in Range</th>
+                  <th>Gross Fees</th>
+                  <th>IL (%)</th>
+                  <th>Net PnL (After Slippage)</th>
+                  <th>95% 1-Bar VaR</th>
+                </tr>
+              </thead>
+              <tbody id="bandCompBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <b>TailYieldLP</b> · Built for the Superteam × CoinGecko "Long Tail" Solana Hackathon (Trading &amp; Financial Markets Track) · Non-financial risk analytics; LP positions carry impermanent loss &amp; smart contract risk.
+      </div>
+      <div>
+        Market prices, DEX reserves &amp; OHLCV <a href="https://www.coingecko.com/" target="_blank" rel="noopener"><b>powered by CoinGecko API</b></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let allPools = [];
+    let currentCategory = 'ALL';
+    let selectedPool = null;
+    let connectedWallet = null;
+
+    const fmtUsd = (n) => {
+      const v = Number(n || 0);
+      if (Math.abs(v) >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+      if (Math.abs(v) >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+      if (Math.abs(v) >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K';
+      if (Math.abs(v) > 0 && Math.abs(v) < 0.01) return '$' + v.toFixed(6);
+      return '$' + v.toFixed(2);
+    };
+
+    const fmtPrice = (n) => {
+      const v = Number(n || 0);
+      if (v >= 100) return v.toFixed(2);
+      if (v >= 1) return v.toFixed(4);
+      return v.toFixed(6);
+    };
+
+    function renderTickers(pulse) {
+      const items = [
+        { id: 'solana', sym: 'SOL', tag: 'Solana L1' },
+        { id: 'nvidia-xstock', sym: 'NVDAx', tag: 'Tokenized Stock' },
+        { id: 'sp500-xstock', sym: 'SPYx', tag: 'Tokenized ETF' },
+        { id: 'tesla-xstock', sym: 'TSLAx', tag: 'Tokenized Stock' },
+        { id: 'pax-gold', sym: 'PAXG', tag: 'Commodity Gold' },
+        { id: 'jupiter-exchange-solana', sym: 'JUP', tag: 'Solana DeFi' },
+        { id: 'raydium', sym: 'RAY', tag: 'Solana DEX' },
+      ];
+      const strip = document.getElementById('tickerStrip');
+      strip.innerHTML = items.map((it) => {
+        const d = pulse[it.id] || {};
+        const chg = Number(d.usd_24h_change || 0);
+        const cls = chg >= 0 ? 'pos' : 'neg';
+        const sign = chg >= 0 ? '+' : '';
+        return '<div class="ticker-card">' +
+          '<div class="ticker-sym"><span>' + it.sym + ' · ' + it.tag + '</span><span class="' + cls + '">' + sign + chg.toFixed(2) + '%</span></div>' +
+          '<div class="ticker-price mono">$' + fmtPrice(d.usd || 0) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderPoolTable() {
+      const tbody = document.getElementById('poolTableBody');
+      const filtered = currentCategory === 'ALL'
+        ? allPools
+        : allPools.filter((p) => p.category === currentCategory);
+
+      tbody.innerHTML = filtered.map((p) => {
+        const isSel = selectedPool && selectedPool.address === p.address;
+        const mint = p.onchainMintAudit || {};
+        const stdBadge = mint.tokenStandard && mint.tokenStandard.includes('2022')
+          ? '<span class="badge t22">Token-2022</span>'
+          : '<span class="badge safe">SPL</span>';
+        const authFlag = mint.mintAuthorityActive
+          ? ' <span class="badge high">Mint Active</span>'
+          : ' <span class="badge safe">Mint Fixed</span>';
+        const riskCls = p.risk?.riskTier === 'HIGH_RISK' ? 'high' : (p.risk?.riskTier === 'MODERATE' ? 'mod' : 'safe');
+        const tvlMismatch = p.risk && p.risk.effectiveTvlUsd < p.reserveUsd * 0.5;
+        const tvlHtml = tvlMismatch
+          ? '<span style="text-decoration:line-through;color:#94a3b8;">' + fmtUsd(p.reserveUsd) + '</span><br><b style="color:#fca5a5;">Eff: ' + fmtUsd(p.risk.effectiveTvlUsd) + '</b>'
+          : '<b>' + fmtUsd(p.reserveUsd) + '</b>';
+
+        return '<tr class="pool-row' + (isSel ? ' selected' : '') + '" data-addr="' + p.address + '">' +
+          '<td><b>' + p.name + '</b><div class="mono" style="font-size:11px;color:#94a3b8;">' + p.dexId + ' · ' + p.address.slice(0, 6) + '...' + p.address.slice(-4) + '</div></td>' +
+          '<td class="mono">$' + fmtPrice(p.baseTokenPriceUsd) + '</td>' +
+          '<td class="mono">' + tvlHtml + '</td>' +
+          '<td class="mono">' + fmtUsd(p.volume24hUsd) + '<div style="font-size:11px;color:#34d399;">Fee ' + (p.feeRate * 100).toFixed(2) + '%</div></td>' +
+          '<td>' + stdBadge + authFlag + '</td>' +
+          '<td><span class="badge ' + riskCls + '">' + (p.risk?.riskTier || 'OK') + ' (' + (p.risk?.riskScore ?? 0) + ')</span></td>' +
+        '</tr>';
+      }).join('');
+
+      tbody.querySelectorAll('tr.pool-row').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const found = allPools.find((x) => x.address === tr.dataset.addr);
+          if (found) selectPoolAndRun(found);
+        });
+      });
+    }
+
+    function applyBandPresetToInputs(spot) {
+      const preset = document.getElementById('bandPresetSelect').value;
+      if (preset === 'custom' || !(spot > 0)) return;
+      const pct = Number(preset);
+      document.getElementById('lowerPriceInput').value = fmtPrice(spot * (1 - pct));
+      document.getElementById('upperPriceInput').value = fmtPrice(spot * (1 + pct));
+    }
+
+    function renderEquitySvg(series) {
+      const wrap = document.getElementById('equitySvgWrap');
+      if (!series || series.length < 2) {
+        wrap.innerHTML = '<div style="padding:20px;color:#94a3b8;">Insufficient candle history</div>';
+        return;
+      }
+      const W = 620, H = 195, padL = 54, padR = 16, padT = 14, padB = 26;
+      const vals = series.flatMap((s) => [s.totalEquityUsd, s.hodlUsd]);
+      const minV = Math.min(...vals) * 0.995;
+      const maxV = Math.max(...vals) * 1.005;
+      const spanV = Math.max(1e-6, maxV - minV);
+
+      const xOf = (i) => padL + (i / (series.length - 1)) * (W - padL - padR);
+      const yOf = (v) => padT + (1 - (v - minV) / spanV) * (H - padT - padB);
+
+      const lpPts = series.map((s, i) => xOf(i).toFixed(1) + ',' + yOf(s.totalEquityUsd).toFixed(1)).join(' ');
+      const hodlPts = series.map((s, i) => xOf(i).toFixed(1) + ',' + yOf(s.hodlUsd).toFixed(1)).join(' ');
+
+      wrap.innerHTML =
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;">' +
+          '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="rgba(148,163,184,0.25)"/>' +
+          '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="rgba(148,163,184,0.25)"/>' +
+          '<text x="6" y="' + (padT + 10) + '" fill="#94a3b8" font-size="10" font-family="monospace">$' + maxV.toFixed(0) + '</text>' +
+          '<text x="6" y="' + (H - padB) + '" fill="#94a3b8" font-size="10" font-family="monospace">$' + minV.toFixed(0) + '</text>' +
+          '<polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" points="' + hodlPts + '"/>' +
+          '<polyline fill="none" stroke="#10b981" stroke-width="2.8" points="' + lpPts + '"/>' +
+        '</svg>';
+    }
+
+    async function runBacktestForSelected(useSpotReset = false) {
+      if (!selectedPool) return;
+      document.getElementById('plannerTitle').textContent = '2. Concentrated LP Planner — ' + selectedPool.name + ' (' + selectedPool.dexId + ')';
+      document.getElementById('plannerSub').textContent = 'Pool ' + selectedPool.address + ' · Base Mint ' + (selectedPool.baseMint || 'N/A');
+
+      const banner = document.getElementById('riskBanner');
+      if (selectedPool.risk?.flags?.length) {
+        banner.className = selectedPool.risk.riskTier === 'HIGH_RISK' ? 'risk-alert' : 'risk-ok';
+        banner.innerHTML = '<b>On-Chain &amp; Liquidity Risk Diagnostics (' + selectedPool.risk.riskTier + ' · Score ' + selectedPool.risk.riskScore + '/100):</b><br>• ' +
+          selectedPool.risk.flags.join('<br>• ');
+      } else {
+        const std = selectedPool.onchainMintAudit?.tokenStandard || 'SPL Token';
+        banner.className = 'risk-ok';
+        banner.innerHTML = '<b>On-Chain Guard Verified (' + std + '):</b> Deep bilateral liquidity (' + fmtUsd(selectedPool.reserveUsd) + '), zero phantom-TVL skew, mint/freeze risk accounted.';
+      }
+
+      if (useSpotReset && selectedPool.baseTokenPriceUsd > 0) {
+        applyBandPresetToInputs(selectedPool.baseTokenPriceUsd);
+      }
+
+      const capitalUsd = Number(document.getElementById('capitalInput').value || 5000);
+      const preset = document.getElementById('bandPresetSelect').value;
+      const payload = {
+        poolAddress: selectedPool.address,
+        poolName: selectedPool.name,
+        dexId: selectedPool.dexId,
+        feeRate: selectedPool.feeRate,
+        effectivePoolTvlUsd: selectedPool.risk?.effectiveTvlUsd || selectedPool.reserveUsd,
+        capitalUsd,
+      };
+      if (preset === 'custom') {
+        payload.lowerPrice = Number(document.getElementById('lowerPriceInput').value);
+        payload.upperPrice = Number(document.getElementById('upperPriceInput').value);
+      }
+
+      const res = await fetch('/api/backtest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return;
+
+      // Sync lower/upper inputs to actual evaluated backtest range if preset used
+      if (preset !== 'custom' && data.backtest?.summary) {
+        const pct = Number(preset);
+        const entry = data.backtest.summary.entryPrice;
+        document.getElementById('lowerPriceInput').value = fmtPrice(entry * (1 - pct));
+        document.getElementById('upperPriceInput').value = fmtPrice(entry * (1 + pct));
+        // Re-run with exact preset bounds if needed
+        const r2 = await fetch('/api/backtest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...payload,
+            lowerPrice: entry * (1 - pct),
+            upperPrice: entry * (1 + pct),
+          }),
+        });
+        if (r2.ok) {
+          const d2 = await r2.json();
+          renderBacktestResults(d2);
+          return;
+        }
+      }
+      renderBacktestResults(data);
+    }
+
+    function renderBacktestResults(data) {
+      const s = data.backtest.summary;
+      const lp = data.livePositionPlan;
+      document.getElementById('ohlcvSourceLabel').textContent = data.dataSource + ' (' + s.barsCount + ' bars / ' + s.elapsedDays + 'd)';
+
+      const netCls = s.netPnlUsd >= 0 ? 'pos' : 'neg';
+      const vsHodlCls = s.netVsHodlUsd >= 0 ? 'pos' : 'neg';
+
+      document.getElementById('kpiGrid').innerHTML = [
+        {
+          label: 'Capital Efficiency & Deposit Split',
+          val: s.capitalEfficiency + '× vs CPMM',
+          sub: lp.baseWeightPct + '% Base / ' + lp.quoteWeightPct + '% Quote',
+          cls: '',
+        },
+        {
+          label: 'Gross Earned Fees (Est. APR)',
+          val: '+$' + s.grossFeesUsd.toFixed(2),
+          sub: s.feeAprPct.toFixed(1) + '% annualized fee APR',
+          cls: 'pos',
+        },
+        {
+          label: 'Concentrated Impermanent Loss',
+          val: '$' + s.impermanentLossUsd.toFixed(2),
+          sub: s.impermanentLossPct.toFixed(2) + '% vs HODL ($' + s.roundTripSlippageUsd.toFixed(2) + ' slip)',
+          cls: 'neg',
+        },
+        {
+          label: 'Net Equity (After Slippage)',
+          val: '$' + s.netEquityUsd.toFixed(2),
+          sub: (s.netPnlUsd >= 0 ? '+' : '') + '$' + s.netPnlUsd.toFixed(2) + ' (' + s.netReturnPct.toFixed(2) + '%)',
+          cls: netCls,
+        },
+        {
+          label: 'Net Edge vs Passive HODL',
+          val: (s.netVsHodlUsd >= 0 ? '+' : '') + '$' + s.netVsHodlUsd.toFixed(2),
+          sub: 'Time in range: ' + s.timeInRangePct.toFixed(1) + '% of bars',
+          cls: vsHodlCls,
+        },
+        {
+          label: 'Tail Risk (Drawdown / Vol / VaR)',
+          val: '-' + s.maxDrawdownPct.toFixed(2) + '% MaxDD',
+          sub: 'Vol ' + s.realizedVolAnnPct.toFixed(1) + '% · 95% VaR $' + s.var95BarUsd.toFixed(2),
+          cls: '',
+        },
+      ].map((k) =>
+        '<div class="kpi">' +
+          '<div class="k-label">' + k.label + '</div>' +
+          '<div class="k-val mono ' + k.cls + '">' + k.val + '</div>' +
+          '<div class="k-sub mono">' + k.sub + '</div>' +
+        '</div>'
+      ).join('');
+
+      renderEquitySvg(data.backtest.series);
+
+      document.getElementById('bandCompBody').innerHTML = (data.bandComparison || []).map((b) => {
+        const c = b.netPnlUsd >= 0 ? 'pos' : 'neg';
+        return '<tr class="mono">' +
+          '<td style="font-family:sans-serif;font-weight:700;">' + b.band + '</td>' +
+          '<td>' + b.capitalEfficiency + '×</td>' +
+          '<td>' + b.timeInRangePct.toFixed(1) + '%</td>' +
+          '<td class="pos">+$' + b.grossFeesUsd.toFixed(2) + '</td>' +
+          '<td class="neg">' + b.impermanentLossPct.toFixed(2) + '%</td>' +
+          '<td class="' + c + '">' + (b.netPnlUsd >= 0 ? '+' : '') + '$' + b.netPnlUsd.toFixed(2) + '</td>' +
+          '<td>$' + b.var95BarUsd.toFixed(2) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    async function selectPoolAndRun(pool) {
+      selectedPool = pool;
+      renderPoolTable();
+      await runBacktestForSelected(true);
+    }
+
+    async function loadInitialOverview() {
+      const res = await fetch('/api/overview');
+      const data = await res.json();
+      document.getElementById('slotBadge').textContent = 'Solana Mainnet Slot #' + (data.solanaMainnetSlot || 'live');
+      document.getElementById('dataSourceBadge').textContent = data.dataSource;
+      renderTickers(data.marketPulse || {});
+      allPools = data.pools || [];
+      const initCat = new URLSearchParams(window.location.search).get('cat');
+      if (initCat && allPools.some((p) => p.category === initCat)) {
+        currentCategory = initCat;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === initCat));
+      }
+      const firstPool = currentCategory === 'ALL'
+        ? allPools[0]
+        : (allPools.find((p) => p.category === currentCategory) || allPools[0]);
+      if (firstPool) {
+        await selectPoolAndRun(firstPool);
+      }
+    }
+
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.cat;
+      renderPoolTable();
+      const firstVisible = currentCategory === 'ALL'
+        ? allPools[0]
+        : allPools.find((p) => p.category === currentCategory);
+      if (firstVisible) selectPoolAndRun(firstVisible);
+    });
+
+    document.getElementById('bandPresetSelect').addEventListener('change', () => {
+      if (document.getElementById('bandPresetSelect').value !== 'custom') {
+        runBacktestForSelected(false);
+      }
+    });
+
+    document.getElementById('runBacktestBtn').addEventListener('click', () => {
+      document.getElementById('bandPresetSelect').value = 'custom';
+      runBacktestForSelected(false);
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', async () => {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return;
+      const res = await fetch('/api/pools/search?q=' + encodeURIComponent(q));
+      const data = await res.json();
+      if (data.pools?.length) {
+        allPools = data.pools;
+        currentCategory = 'ALL';
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'ALL'));
+        await selectPoolAndRun(allPools[0]);
+      }
+    });
+
+    document.getElementById('resetPoolsBtn').addEventListener('click', loadInitialOverview);
+
+    document.getElementById('connectWalletBtn').addEventListener('click', async () => {
+      const provider = window.solana || window.solflare;
+      if (provider?.connect) {
+        try {
+          const resp = await provider.connect();
+          connectedWallet = resp.publicKey.toString();
+          document.getElementById('walletInput').value = connectedWallet;
+          document.getElementById('connectWalletBtn').textContent = connectedWallet.slice(0, 4) + '...' + connectedWallet.slice(-4);
+        } catch (err) {
+          document.getElementById('walletResultBox').textContent = 'Wallet connection cancelled: ' + err.message;
+        }
+      } else {
+        document.getElementById('walletResultBox').textContent = 'No injected Phantom/Solflare extension detected in headless/desktop preview — enter any Solana address above to inspect live Mainnet holdings or build an unsigned LP intent transaction.';
+      }
+    });
+
+    document.getElementById('inspectWalletBtn').addEventListener('click', async () => {
+      const addr = document.getElementById('walletInput').value.trim();
+      const box = document.getElementById('walletResultBox');
+      box.textContent = 'Querying Solana Mainnet-Beta RPC...';
+      const res = await fetch('/api/solana/wallet/' + encodeURIComponent(addr));
+      const data = await res.json();
+      if (!res.ok) {
+        box.textContent = 'Error: ' + (data.error || 'Failed');
+        return;
+      }
+      box.innerHTML = '<b>Wallet:</b> ' + data.wallet + ' · <b>Slot:</b> #' + data.slot + ' (' + data.rpcHost + ')<br>' +
+        '<b>Native SOL:</b> ' + data.solBalance.toFixed(4) + ' SOL · <b>Active SPL / Token-2022 Positions:</b> ' + data.nonZeroTokenCount +
+        (data.topTokens?.length ? '<br><b>Top Holdings:</b> ' + data.topTokens.slice(0, 4).map((t) => t.uiAmount.toFixed(2) + ' [' + t.standard + ' ' + t.mint.slice(0, 6) + '...]').join(' · ') : '');
+    });
+
+    document.getElementById('buildTxBtn').addEventListener('click', async () => {
+      if (!selectedPool) return;
+      const payerPubkey = document.getElementById('walletInput').value.trim();
+      const lowerPrice = Number(document.getElementById('lowerPriceInput').value);
+      const upperPrice = Number(document.getElementById('upperPriceInput').value);
+      const capitalUsd = Number(document.getElementById('capitalInput').value);
+      const box = document.getElementById('walletResultBox');
+      box.textContent = 'Fetching fresh Solana Mainnet recentBlockhash & serializing unsigned LP transaction...';
+      const res = await fetch('/api/solana/build-tx', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          payerPubkey,
+          poolAddress: selectedPool.address,
+          dexId: selectedPool.dexId,
+          lowerPrice,
+          upperPrice,
+          capitalUsd,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        box.textContent = 'Error: ' + (data.error || 'Failed');
+        return;
+      }
+      const actionUrl = window.location.origin + '/api/actions/lp-plan?pool=' + selectedPool.address + '&dex=' + selectedPool.dexId + '&lower=' + lowerPrice + '&upper=' + upperPrice + '&capital=' + capitalUsd;
+      box.innerHTML = '<b>Unsigned Solana Legacy Tx Ready (' + data.wireByteLength + ' bytes)</b> · Blockhash: ' + data.recentBlockhash + ' (valid until #' + data.lastValidBlockHeight + ')<br>' +
+        '<b>Solana Blink / Action Endpoint:</b> ' + actionUrl + '<br>' +
+        '<b>Wire Base64:</b> ' + data.transactionBase64;
+    });
+
+    loadInitialOverview();
+  </script>
+</body>
+</html>

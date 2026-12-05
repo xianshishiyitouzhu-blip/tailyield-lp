@@ -1,0 +1,15 @@
+{
+  "name": "tailyield-lp",
+  "version": "1.0.0",
+  "description": "TailYieldLP — Solana Long-Tail Concentrated LP Position Planner, Survivorship-Aware OHLCV Backtester & On-Chain SPL Tail-Risk Workbench powered by CoinGecko API",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/verify_tailyield_lp.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

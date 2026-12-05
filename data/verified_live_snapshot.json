@@ -1,0 +1,2216 @@
+{
+  "capturedAtUtc": "2026-12-04T23:03:20.529Z",
+  "multiPools": {
+    "data": [
+      {
+        "id": "solana_Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "56.855307150521681306238535451",
+          "base_token_price_native_currency": "1.0",
+          "quote_token_price_usd": "1.00121669970356554662948162168390637838761137",
+          "quote_token_price_native_currency": "0.0175534404201097",
+          "base_token_price_quote_token": "56.968889065",
+          "quote_token_price_base_token": "0.01755344042",
+          "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "name": "SOL / USDC",
+          "pool_name": "SOL / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-05-01T00:00:06Z",
+          "fdv_usd": "794419165.253772",
+          "market_cap_usd": "800444420.804345",
+          "price_change_percentage": {
+            "m5": "0.201",
+            "m15": "2.007",
+            "m30": "-7.096",
+            "h1": "-7.211",
+            "h6": "-12.125",
+            "h24": "-18.368"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 293,
+              "sells": 212,
+              "buyers": 139,
+              "sellers": 75,
+              "unique_traders": 187
+            },
+            "m15": {
+              "buys": 4643,
+              "sells": 4851,
+              "buyers": 981,
+              "sellers": 789,
+              "unique_traders": 1500
+            },
+            "m30": {
+              "buys": 10668,
+              "sells": 10507,
+              "buyers": 1430,
+              "sellers": 1162,
+              "unique_traders": 2146
+            },
+            "h1": {
+              "buys": 11985,
+              "sells": 12824,
+              "buyers": 1512,
+              "sellers": 1472,
+              "unique_traders": 2481
+            },
+            "h6": {
+              "buys": 30289,
+              "sells": 32804,
+              "buyers": 2874,
+              "sellers": 3337,
+              "unique_traders": 5337
+            },
+            "h24": {
+              "buys": 72013,
+              "sells": 87409,
+              "buyers": 5768,
+              "sellers": 7439,
+              "unique_traders": 11527
+            }
+          },
+          "volume_usd": {
+            "m5": "246485.198044419",
+            "m15": "5146716.31665256",
+            "m30": "30834589.7606195",
+            "h1": "34573970.9368687",
+            "h6": "79150387.88249",
+            "h24": "213504233.842322"
+          },
+          "reserve_in_usd": "13826897.1821",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "orca",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "56.855307150521681306238535451",
+          "base_token_price_native_currency": "1.0",
+          "quote_token_price_usd": "1.00133279834423561117365734771526858151346823",
+          "quote_token_price_native_currency": "0.0175874972388193",
+          "base_token_price_quote_token": "56.858573248",
+          "quote_token_price_base_token": "0.01758749724",
+          "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+          "name": "SOL / USDC",
+          "pool_name": "SOL / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-05-01T00:00:00Z",
+          "fdv_usd": "794057715.988305",
+          "market_cap_usd": "800080230.13448",
+          "price_change_percentage": {
+            "m5": "0.155",
+            "m15": "2.881",
+            "m30": "-7.138",
+            "h1": "-7.253",
+            "h6": "-12.165",
+            "h24": "-18.406"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 175,
+              "sells": 168,
+              "buyers": 84,
+              "sellers": 51,
+              "unique_traders": 118
+            },
+            "m15": {
+              "buys": 2812,
+              "sells": 2723,
+              "buyers": 635,
+              "sellers": 436,
+              "unique_traders": 900
+            },
+            "m30": {
+              "buys": 6002,
+              "sells": 6089,
+              "buyers": 904,
+              "sellers": 696,
+              "unique_traders": 1337
+            },
+            "h1": {
+              "buys": 6973,
+              "sells": 7293,
+              "buyers": 1000,
+              "sellers": 824,
+              "unique_traders": 1534
+            },
+            "h6": {
+              "buys": 21823,
+              "sells": 21863,
+              "buyers": 2125,
+              "sellers": 2300,
+              "unique_traders": 3819
+            },
+            "h24": {
+              "buys": 53237,
+              "sells": 55813,
+              "buyers": 3813,
+              "sellers": 4505,
+              "unique_traders": 7270
+            }
+          },
+          "volume_usd": {
+            "m5": "62227.7841944973",
+            "m15": "1179232.15861716",
+            "m30": "6226446.60024527",
+            "h1": "6848111.35808091",
+            "h6": "17550234.5739286",
+            "h24": "40468166.4798663"
+          },
+          "reserve_in_usd": "4548804.9414",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "57.014466850901720073341760204766480131590402321",
+          "base_token_price_native_currency": "1.0",
+          "quote_token_price_usd": "1.00391446294639610972385502430295505919606219089207917291511583",
+          "quote_token_price_native_currency": "0.0175568360537985",
+          "base_token_price_quote_token": "56.957870822",
+          "quote_token_price_base_token": "0.01755683605",
+          "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+          "name": "SOL / USDC",
+          "pool_name": "SOL / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-05-01T00:00:06Z",
+          "fdv_usd": "801342350.835294",
+          "market_cap_usd": "806368444.221517",
+          "price_change_percentage": {
+            "m5": "0.615",
+            "m15": "3.126",
+            "m30": "-6.39",
+            "h1": "-6.438",
+            "h6": "-11.377",
+            "h24": "-17.997"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 40,
+              "sells": 15,
+              "buyers": 15,
+              "sellers": 4,
+              "unique_traders": 17
+            },
+            "m15": {
+              "buys": 393,
+              "sells": 279,
+              "buyers": 88,
+              "sellers": 50,
+              "unique_traders": 113
+            },
+            "m30": {
+              "buys": 827,
+              "sells": 797,
+              "buyers": 152,
+              "sellers": 105,
+              "unique_traders": 196
+            },
+            "h1": {
+              "buys": 1111,
+              "sells": 1155,
+              "buyers": 174,
+              "sellers": 140,
+              "unique_traders": 238
+            },
+            "h6": {
+              "buys": 4725,
+              "sells": 5526,
+              "buyers": 393,
+              "sellers": 429,
+              "unique_traders": 648
+            },
+            "h24": {
+              "buys": 13665,
+              "sells": 15921,
+              "buyers": 891,
+              "sellers": 996,
+              "unique_traders": 1580
+            }
+          },
+          "volume_usd": {
+            "m5": "18233.7449377086",
+            "m15": "429748.472071139",
+            "m30": "1636777.95804463",
+            "h1": "2008352.44415548",
+            "h6": "8718439.90088232",
+            "h24": "26481312.9677773"
+          },
+          "reserve_in_usd": "2218352.6458",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "meteora",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "134.48576143556222671419767931482038406797502",
+          "base_token_price_native_currency": "2.37430257051479",
+          "quote_token_price_usd": "0.99992817615405291919996818892628579208889294",
+          "quote_token_price_native_currency": "0.0176687522381388",
+          "base_token_price_quote_token": "134.3786215639",
+          "quote_token_price_base_token": "0.007441659904",
+          "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+          "name": "NVDAx / USDC",
+          "pool_name": "NVDAx / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-05-01T00:00:33Z",
+          "fdv_usd": "70926533.8778479",
+          "market_cap_usd": "121076909.029481",
+          "price_change_percentage": {
+            "m5": "-0.417",
+            "m15": "0.095",
+            "m30": "-1.502",
+            "h1": "-2.586",
+            "h6": "-4.273",
+            "h24": "-11.647"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 0,
+              "sells": 46,
+              "buyers": 0,
+              "sellers": 29,
+              "unique_traders": 29
+            },
+            "m15": {
+              "buys": 159,
+              "sells": 211,
+              "buyers": 55,
+              "sellers": 94,
+              "unique_traders": 130
+            },
+            "m30": {
+              "buys": 276,
+              "sells": 434,
+              "buyers": 102,
+              "sellers": 158,
+              "unique_traders": 211
+            },
+            "h1": {
+              "buys": 360,
+              "sells": 739,
+              "buyers": 127,
+              "sellers": 232,
+              "unique_traders": 292
+            },
+            "h6": {
+              "buys": 4407,
+              "sells": 4944,
+              "buyers": 1162,
+              "sellers": 1284,
+              "unique_traders": 1633
+            },
+            "h24": {
+              "buys": 13681,
+              "sells": 15151,
+              "buyers": 2656,
+              "sellers": 3100,
+              "unique_traders": 3757
+            }
+          },
+          "volume_usd": {
+            "m5": "10618.315667581",
+            "m15": "101492.222364047",
+            "m30": "224435.453155538",
+            "h1": "307207.983322305",
+            "h6": "1449196.91229122",
+            "h24": "4734187.07488682"
+          },
+          "reserve_in_usd": "2403524.3554",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_38rXq2BuwdNcfnwydw6S2srpNK9N4gVzf39f69suPMsF",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "134.061391857917185001671097879858728136004288",
+          "base_token_price_native_currency": "2.35474997412007",
+          "quote_token_price_usd": "56.675900331355081082119779104",
+          "quote_token_price_native_currency": "1.0",
+          "base_token_price_quote_token": "2.3547499741",
+          "quote_token_price_base_token": "0.4246735369",
+          "address": "38rXq2BuwdNcfnwydw6S2srpNK9N4gVzf39f69suPMsF",
+          "name": "NVDAx / SOL",
+          "pool_name": "NVDAx / SOL",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-05-01T00:03:53Z",
+          "fdv_usd": "70724691.2189329",
+          "market_cap_usd": "120732348.4833",
+          "price_change_percentage": {
+            "m5": "-0.633",
+            "m15": "-0.107",
+            "m30": "-1.539",
+            "h1": "-2.864",
+            "h6": "-4.087",
+            "h24": "-11.458"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 0,
+              "sells": 46,
+              "buyers": 0,
+              "sellers": 20,
+              "unique_traders": 20
+            },
+            "m15": {
+              "buys": 119,
+              "sells": 197,
+              "buyers": 35,
+              "sellers": 70,
+              "unique_traders": 85
+            },
+            "m30": {
+              "buys": 353,
+              "sells": 522,
+              "buyers": 72,
+              "sellers": 128,
+              "unique_traders": 148
+            },
+            "h1": {
+              "buys": 434,
+              "sells": 697,
+              "buyers": 91,
+              "sellers": 155,
+              "unique_traders": 186
+            },
+            "h6": {
+              "buys": 2343,
+              "sells": 1990,
+              "buyers": 439,
+              "sellers": 440,
+              "unique_traders": 655
+            },
+            "h24": {
+              "buys": 5873,
+              "sells": 5199,
+              "buyers": 1091,
+              "sellers": 1074,
+              "unique_traders": 1554
+            }
+          },
+          "volume_usd": {
+            "m5": "7805.5076892986",
+            "m15": "63294.5110289807",
+            "m30": "403871.651087836",
+            "h1": "438689.657130621",
+            "h6": "966338.090925567",
+            "h24": "2069652.44888208"
+          },
+          "reserve_in_usd": "325435.3816",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "733.7576255220988180325431386395880470921889",
+          "base_token_price_native_currency": "12.9919577752151",
+          "quote_token_price_usd": "1.0020690309276896295777235961753630056005744",
+          "quote_token_price_native_currency": "0.0176815287484717",
+          "base_token_price_quote_token": "734.7757063335",
+          "quote_token_price_base_token": "0.00136095953",
+          "address": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+          "name": "SPYx / USDC",
+          "pool_name": "SPYx / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-02-11T11:14:22Z",
+          "fdv_usd": "69875937.5245481",
+          "market_cap_usd": "83221474.4071887",
+          "price_change_percentage": {
+            "m5": "0.617",
+            "m15": "0.498",
+            "m30": "0.174",
+            "h1": "0.545",
+            "h6": "-0.76",
+            "h24": "-1.494"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 6,
+              "sells": 0,
+              "buyers": 6,
+              "sellers": 0,
+              "unique_traders": 6
+            },
+            "m15": {
+              "buys": 29,
+              "sells": 10,
+              "buyers": 21,
+              "sellers": 10,
+              "unique_traders": 29
+            },
+            "m30": {
+              "buys": 40,
+              "sells": 63,
+              "buyers": 32,
+              "sellers": 52,
+              "unique_traders": 67
+            },
+            "h1": {
+              "buys": 49,
+              "sells": 69,
+              "buyers": 39,
+              "sellers": 57,
+              "unique_traders": 78
+            },
+            "h6": {
+              "buys": 455,
+              "sells": 886,
+              "buyers": 218,
+              "sellers": 329,
+              "unique_traders": 369
+            },
+            "h24": {
+              "buys": 1220,
+              "sells": 2194,
+              "buyers": 300,
+              "sellers": 557,
+              "unique_traders": 641
+            }
+          },
+          "volume_usd": {
+            "m5": "2040.5680326328",
+            "m15": "14172.8293102666",
+            "m30": "23320.2408396814",
+            "h1": "25699.53191705",
+            "h6": "140855.930941628",
+            "h24": "563256.855018505"
+          },
+          "reserve_in_usd": "1965534.6665",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "729.5613592089984889754296345129482612156414",
+          "base_token_price_native_currency": "12.8424948868183",
+          "quote_token_price_usd": "0.99672934977339959981848892574038917742564511",
+          "quote_token_price_native_currency": "0.0175695960848996",
+          "base_token_price_quote_token": "730.9499219425",
+          "quote_token_price_base_token": "0.001368082778",
+          "address": "4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+          "name": "SPYx / USDC",
+          "pool_name": "SPYx / USDC",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-06-15T12:47:40Z",
+          "fdv_usd": "69314301.2587513",
+          "market_cap_usd": "82552571.780963",
+          "price_change_percentage": {
+            "m5": "-0.638",
+            "m15": "-0.063",
+            "m30": "-0.631",
+            "h1": "-0.274",
+            "h6": "-1.513",
+            "h24": "-2.546"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 20,
+              "sells": 15,
+              "buyers": 16,
+              "sellers": 11,
+              "unique_traders": 25
+            },
+            "m15": {
+              "buys": 146,
+              "sells": 92,
+              "buyers": 59,
+              "sellers": 52,
+              "unique_traders": 85
+            },
+            "m30": {
+              "buys": 195,
+              "sells": 224,
+              "buyers": 76,
+              "sellers": 80,
+              "unique_traders": 117
+            },
+            "h1": {
+              "buys": 230,
+              "sells": 301,
+              "buyers": 90,
+              "sellers": 90,
+              "unique_traders": 135
+            },
+            "h6": {
+              "buys": 3276,
+              "sells": 3413,
+              "buyers": 274,
+              "sellers": 248,
+              "unique_traders": 397
+            },
+            "h24": {
+              "buys": 11698,
+              "sells": 12116,
+              "buyers": 484,
+              "sellers": 472,
+              "unique_traders": 711
+            }
+          },
+          "volume_usd": {
+            "m5": "5568.0605223921",
+            "m15": "59875.7813540733",
+            "m30": "91406.774053536",
+            "h1": "108946.492357404",
+            "h6": "810065.424937207",
+            "h24": "2674196.95207247"
+          },
+          "reserve_in_usd": "210299.2859",
+          "locked_liquidity_percentage": null
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      },
+      {
+        "id": "solana_EmcrVz9WW3pWc6Zty1QMQ76RCjHnSdNpj54Muv6NMvNp",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "301.54516688289662024350444108384855046380688",
+          "base_token_price_native_currency": "4.96155879634035",
+          "quote_token_price_usd": "60.788507846840557758450079904",
+          "quote_token_price_native_currency": "1.0",
+          "base_token_price_quote_token": "4.9615587963",
+          "quote_token_price_base_token": "0.2015495615",
+          "address": "EmcrVz9WW3pWc6Zty1QMQ76RCjHnSdNpj54Muv6NMvNp",
+          "name": "MONERO / SOL",
+          "pool_name": "MONERO / SOL",
+          "pool_fee_percentage": null,
+          "pool_created_at": "2026-12-03T14:30:19Z",
+          "fdv_usd": "1960143396.18909",
+          "market_cap_usd": null,
+          "price_change_percentage": {
+            "m5": "0",
+            "m15": "0",
+            "m30": "0.287",
+            "h1": "0.287",
+            "h6": "-4.283",
+            "h24": "-11.823"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 0,
+              "sells": 0,
+              "buyers": 0,
+              "sellers": 0,
+              "unique_traders": 0
+            },
+            "m15": {
+              "buys": 0,
+              "sells": 0,
+              "buyers": 0,
+              "sellers": 0,
+              "unique_traders": 0
+            },
+            "m30": {
+              "buys": 4,
+              "sells": 4,
+              "buyers": 4,
+              "sellers": 4,
+              "unique_traders": 4
+            },
+            "h1": {
+              "buys": 4,
+              "sells": 4,
+              "buyers": 4,
+              "sellers": 4,
+              "unique_traders": 4
+            },
+            "h6": {
+              "buys": 13,
+              "sells": 12,
+              "buyers": 5,
+              "sellers": 4,
+              "unique_traders": 5
+            },
+            "h24": {
+              "buys": 68,
+              "sells": 66,
+              "buyers": 8,
+              "sellers": 8,
+              "unique_traders": 10
+            }
+          },
+          "volume_usd": {
+            "m5": "0.0",
+            "m15": "0.0",
+            "m30": "49061.3672838314",
+            "h1": "49061.3672838314",
+            "h6": "149258.266908603",
+            "h24": "3259249.251061"
+          },
+          "reserve_in_usd": "1813492471.4375",
+          "locked_liquidity_percentage": "0.0"
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_4ZVn4snoK4vRXEKMomC7Tk3TaRMR3E4DjDF9gLBXu1VJ",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "raydium-clmm",
+              "type": "dex"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "cgPrices": {
+    "solana": {
+      "usd": 56.55,
+      "usd_24h_vol": 6313147262.490189,
+      "usd_24h_change": -18.727748016695607
+    },
+    "usd-coin": {
+      "usd": 0.999434,
+      "usd_24h_vol": 28436929014.535847,
+      "usd_24h_change": 0.024789917167845493
+    },
+    "nvidia-xstock": {
+      "usd": 134.68,
+      "usd_24h_vol": 18751449.292447336,
+      "usd_24h_change": -10.719020680402647
+    },
+    "sp500-xstock": {
+      "usd": 724.99,
+      "usd_24h_vol": 6213960.030750555,
+      "usd_24h_change": -1.9281568888404086
+    },
+    "tesla-xstock": {
+      "usd": 408.41,
+      "usd_24h_vol": 10550988.68319948,
+      "usd_24h_change": -3.406139298479379
+    },
+    "pax-gold": {
+      "usd": 3742.93,
+      "usd_24h_vol": 239366834.03022185,
+      "usd_24h_change": 0.7348942656830936
+    },
+    "jupiter-exchange-solana": {
+      "usd": 0.195403,
+      "usd_24h_vol": 54297900.04996749,
+      "usd_24h_change": -18.267628772089456
+    },
+    "raydium": {
+      "usd": 1.052,
+      "usd_24h_vol": 29019181.823880702,
+      "usd_24h_change": -20.437201975503022
+    },
+    "bonk": {
+      "usd": 0.00000173,
+      "usd_24h_vol": 26510055.126410805,
+      "usd_24h_change": -16.767986558472444
+    }
+  },
+  "ohlcvByCoin": {
+    "solana": [
+      [
+        1795824000,
+        71.97,
+        72.09,
+        71.28,
+        71.6,
+        850000
+      ],
+      [
+        1795838400,
+        71.59,
+        72.18,
+        71.51,
+        71.69,
+        850000
+      ],
+      [
+        1795852800,
+        71.69,
+        71.73,
+        70.93,
+        71.23,
+        850000
+      ],
+      [
+        1795867200,
+        71.23,
+        71.23,
+        70.58,
+        70.89,
+        850000
+      ],
+      [
+        1795881600,
+        70.89,
+        71.07,
+        70.12,
+        70.65,
+        850000
+      ],
+      [
+        1795896000,
+        70.64,
+        70.72,
+        70.12,
+        70.5,
+        850000
+      ],
+      [
+        1795910400,
+        70.5,
+        70.67,
+        70.11,
+        70.47,
+        850000
+      ],
+      [
+        1795924800,
+        70.46,
+        70.65,
+        70.12,
+        70.31,
+        850000
+      ],
+      [
+        1795939200,
+        70.32,
+        71.09,
+        70.22,
+        70.69,
+        850000
+      ],
+      [
+        1795953600,
+        70.68,
+        70.84,
+        69.18,
+        70.43,
+        850000
+      ],
+      [
+        1795968000,
+        70.44,
+        72.17,
+        70.21,
+        72.03,
+        850000
+      ],
+      [
+        1795982400,
+        72.04,
+        72.63,
+        71.66,
+        72.22,
+        850000
+      ],
+      [
+        1795996800,
+        72.22,
+        72.3,
+        69.88,
+        71.32,
+        850000
+      ],
+      [
+        1796011200,
+        71.32,
+        72.18,
+        70.79,
+        71.96,
+        850000
+      ],
+      [
+        1796025600,
+        71.96,
+        72.18,
+        71.5,
+        71.69,
+        850000
+      ],
+      [
+        1796040000,
+        71.67,
+        71.84,
+        71,
+        71,
+        850000
+      ],
+      [
+        1796054400,
+        70.98,
+        71.61,
+        70.22,
+        70.7,
+        850000
+      ],
+      [
+        1796068800,
+        70.69,
+        71.35,
+        70.22,
+        70.26,
+        850000
+      ],
+      [
+        1796083200,
+        70.28,
+        72.72,
+        70.21,
+        72.48,
+        850000
+      ],
+      [
+        1796097600,
+        72.48,
+        73.88,
+        71.96,
+        73.83,
+        850000
+      ],
+      [
+        1796112000,
+        73.84,
+        73.85,
+        72.88,
+        73.07,
+        850000
+      ],
+      [
+        1796126400,
+        73.08,
+        73.85,
+        72.95,
+        73.6,
+        850000
+      ],
+      [
+        1796140800,
+        73.6,
+        73.98,
+        72.68,
+        73.4,
+        850000
+      ],
+      [
+        1796155200,
+        73.39,
+        73.87,
+        72.87,
+        73.64,
+        850000
+      ],
+      [
+        1796169600,
+        73.64,
+        73.78,
+        72.11,
+        72.41,
+        850000
+      ],
+      [
+        1796184000,
+        72.41,
+        72.61,
+        71.93,
+        72.4,
+        850000
+      ],
+      [
+        1796198400,
+        72.39,
+        72.85,
+        72.18,
+        72.72,
+        850000
+      ],
+      [
+        1796212800,
+        72.74,
+        73.54,
+        72.16,
+        72.5,
+        850000
+      ],
+      [
+        1796227200,
+        72.47,
+        72.66,
+        71.67,
+        72.16,
+        850000
+      ],
+      [
+        1796241600,
+        72.17,
+        72.73,
+        71.78,
+        72.67,
+        850000
+      ],
+      [
+        1796256000,
+        72.66,
+        72.76,
+        70.41,
+        70.48,
+        850000
+      ],
+      [
+        1796270400,
+        70.46,
+        71.4,
+        70.36,
+        71.18,
+        850000
+      ],
+      [
+        1796284800,
+        71.19,
+        71.29,
+        66.22,
+        66.96,
+        850000
+      ],
+      [
+        1796299200,
+        66.96,
+        67.13,
+        64.08,
+        64.16,
+        850000
+      ],
+      [
+        1796313600,
+        64.11,
+        68.04,
+        62.61,
+        68.04,
+        850000
+      ],
+      [
+        1796328000,
+        67.96,
+        69,
+        66.24,
+        66.53,
+        850000
+      ],
+      [
+        1796342400,
+        66.48,
+        70.68,
+        66.27,
+        68.76,
+        850000
+      ],
+      [
+        1796356800,
+        68.79,
+        69.62,
+        67.88,
+        68.06,
+        850000
+      ],
+      [
+        1796371200,
+        68.06,
+        68.13,
+        66.63,
+        66.89,
+        850000
+      ],
+      [
+        1796385600,
+        66.9,
+        68.1,
+        66.08,
+        66.56,
+        850000
+      ],
+      [
+        1796400000,
+        66.56,
+        66.95,
+        64.07,
+        64.28,
+        850000
+      ],
+      [
+        1796414400,
+        64.26,
+        64.66,
+        62.02,
+        62.03,
+        850000
+      ]
+    ],
+    "nvidia-xstock": [
+      [
+        1795824000,
+        149.66,
+        150.17,
+        147.36,
+        148.87,
+        850000
+      ],
+      [
+        1795838400,
+        148.87,
+        149.54,
+        148.33,
+        149.02,
+        850000
+      ],
+      [
+        1795852800,
+        149.02,
+        149.45,
+        147.91,
+        148.51,
+        850000
+      ],
+      [
+        1795867200,
+        148.51,
+        148.59,
+        147.21,
+        147.6,
+        850000
+      ],
+      [
+        1795881600,
+        147.6,
+        147.94,
+        146.72,
+        147.78,
+        850000
+      ],
+      [
+        1795896000,
+        147.78,
+        148.35,
+        147.55,
+        148.19,
+        850000
+      ],
+      [
+        1795910400,
+        148.18,
+        148.47,
+        147.88,
+        148.16,
+        850000
+      ],
+      [
+        1795924800,
+        148.15,
+        149.34,
+        147.82,
+        149.27,
+        850000
+      ],
+      [
+        1795939200,
+        149.29,
+        150.43,
+        149,
+        149.94,
+        850000
+      ],
+      [
+        1795953600,
+        149.97,
+        150.26,
+        148.39,
+        150.26,
+        850000
+      ],
+      [
+        1795968000,
+        150.25,
+        151.92,
+        149.76,
+        151.49,
+        850000
+      ],
+      [
+        1795982400,
+        151.48,
+        152.67,
+        151.27,
+        152.34,
+        850000
+      ],
+      [
+        1795996800,
+        152.34,
+        152.52,
+        149.29,
+        151.43,
+        850000
+      ],
+      [
+        1796011200,
+        151.43,
+        152.14,
+        148.7,
+        150.28,
+        850000
+      ],
+      [
+        1796025600,
+        150.3,
+        151.83,
+        149.94,
+        151.29,
+        850000
+      ],
+      [
+        1796040000,
+        151.3,
+        151.56,
+        148.73,
+        148.8,
+        850000
+      ],
+      [
+        1796054400,
+        148.79,
+        149.61,
+        146.61,
+        149.43,
+        850000
+      ],
+      [
+        1796068800,
+        149.43,
+        152.02,
+        149.13,
+        150.92,
+        850000
+      ],
+      [
+        1796083200,
+        150.92,
+        153.16,
+        149.96,
+        152.49,
+        850000
+      ],
+      [
+        1796097600,
+        152.49,
+        154.88,
+        151.68,
+        153.72,
+        850000
+      ],
+      [
+        1796112000,
+        153.69,
+        153.96,
+        151.65,
+        152.92,
+        850000
+      ],
+      [
+        1796126400,
+        152.94,
+        160.36,
+        152.57,
+        158.92,
+        850000
+      ],
+      [
+        1796140800,
+        158.93,
+        159.5,
+        156.22,
+        158.79,
+        850000
+      ],
+      [
+        1796155200,
+        158.8,
+        158.89,
+        155.81,
+        157.46,
+        850000
+      ],
+      [
+        1796169600,
+        157.46,
+        157.6,
+        155.13,
+        155.97,
+        850000
+      ],
+      [
+        1796184000,
+        155.97,
+        156.87,
+        152.96,
+        153.84,
+        850000
+      ],
+      [
+        1796198400,
+        153.87,
+        154.36,
+        152.94,
+        153.52,
+        850000
+      ],
+      [
+        1796212800,
+        153.52,
+        154.3,
+        152.54,
+        153.91,
+        850000
+      ],
+      [
+        1796227200,
+        153.83,
+        155.28,
+        149.71,
+        151.5,
+        850000
+      ],
+      [
+        1796241600,
+        151.56,
+        153.34,
+        151.14,
+        153.17,
+        850000
+      ],
+      [
+        1796256000,
+        153.13,
+        153.13,
+        150.17,
+        150.2,
+        850000
+      ],
+      [
+        1796270400,
+        150.31,
+        152.67,
+        150.19,
+        152.62,
+        850000
+      ],
+      [
+        1796284800,
+        152.63,
+        152.9,
+        151.17,
+        151.55,
+        850000
+      ],
+      [
+        1796299200,
+        151.57,
+        152.2,
+        147.47,
+        147.79,
+        850000
+      ],
+      [
+        1796313600,
+        147.79,
+        151.1,
+        145.38,
+        151.1,
+        850000
+      ],
+      [
+        1796328000,
+        151.17,
+        152.2,
+        148.7,
+        148.96,
+        850000
+      ],
+      [
+        1796342400,
+        148.96,
+        151.19,
+        148.79,
+        149.99,
+        850000
+      ],
+      [
+        1796356800,
+        150,
+        150.88,
+        145.68,
+        145.68,
+        850000
+      ],
+      [
+        1796371200,
+        145.68,
+        145.71,
+        142.87,
+        142.91,
+        850000
+      ],
+      [
+        1796385600,
+        142.93,
+        145.32,
+        142.71,
+        144.1,
+        850000
+      ],
+      [
+        1796400000,
+        144.1,
+        144.68,
+        137.13,
+        137.68,
+        850000
+      ],
+      [
+        1796414400,
+        137.64,
+        139.96,
+        137.5,
+        139.02,
+        850000
+      ]
+    ],
+    "sp500-xstock": [
+      [
+        1795824000,
+        729.05,
+        731,
+        728.79,
+        729.99,
+        850000
+      ],
+      [
+        1795838400,
+        729.98,
+        730.85,
+        729.12,
+        730.76,
+        850000
+      ],
+      [
+        1795852800,
+        730.76,
+        730.79,
+        728.56,
+        729.3,
+        850000
+      ],
+      [
+        1795867200,
+        729.3,
+        729.9,
+        728.32,
+        728.76,
+        850000
+      ],
+      [
+        1795881600,
+        728.75,
+        729.26,
+        727.79,
+        728.76,
+        850000
+      ],
+      [
+        1795896000,
+        728.6,
+        729.53,
+        727.54,
+        728.1,
+        850000
+      ],
+      [
+        1795910400,
+        728.09,
+        730.68,
+        728.06,
+        728.72,
+        850000
+      ],
+      [
+        1795924800,
+        728.76,
+        730.72,
+        728.31,
+        729.69,
+        850000
+      ],
+      [
+        1795939200,
+        729.64,
+        731.45,
+        729.25,
+        730.06,
+        850000
+      ],
+      [
+        1795953600,
+        730.06,
+        731.17,
+        728.38,
+        729.89,
+        850000
+      ],
+      [
+        1795968000,
+        729.89,
+        733.99,
+        729.89,
+        733.14,
+        850000
+      ],
+      [
+        1795982400,
+        733.09,
+        734.84,
+        732.73,
+        733.67,
+        850000
+      ],
+      [
+        1795996800,
+        733.67,
+        734.63,
+        729.11,
+        732.95,
+        850000
+      ],
+      [
+        1796011200,
+        732.95,
+        733.94,
+        731.58,
+        733.13,
+        850000
+      ],
+      [
+        1796025600,
+        733.09,
+        735.17,
+        733.09,
+        734.04,
+        850000
+      ],
+      [
+        1796040000,
+        734.07,
+        734.85,
+        730.89,
+        730.94,
+        850000
+      ],
+      [
+        1796054400,
+        730.93,
+        733.78,
+        728.98,
+        731.59,
+        850000
+      ],
+      [
+        1796068800,
+        731.56,
+        734.61,
+        730.29,
+        732.81,
+        850000
+      ],
+      [
+        1796083200,
+        732.81,
+        735.13,
+        732.16,
+        734.14,
+        850000
+      ],
+      [
+        1796097600,
+        734.14,
+        735.95,
+        732.65,
+        734.37,
+        850000
+      ],
+      [
+        1796112000,
+        734.37,
+        735.03,
+        732.64,
+        734.88,
+        850000
+      ],
+      [
+        1796126400,
+        735.16,
+        737.68,
+        734.04,
+        736.91,
+        850000
+      ],
+      [
+        1796140800,
+        736.93,
+        739.04,
+        734.11,
+        738.69,
+        850000
+      ],
+      [
+        1796155200,
+        738.71,
+        739.5,
+        737.25,
+        738.94,
+        850000
+      ],
+      [
+        1796169600,
+        738.94,
+        739.77,
+        737.5,
+        738.39,
+        850000
+      ],
+      [
+        1796184000,
+        738.39,
+        738.96,
+        735.88,
+        736.69,
+        850000
+      ],
+      [
+        1796198400,
+        736.68,
+        737.18,
+        735.28,
+        736.09,
+        850000
+      ],
+      [
+        1796212800,
+        736.11,
+        739.15,
+        736.11,
+        738.98,
+        850000
+      ],
+      [
+        1796227200,
+        738.58,
+        741.09,
+        737.34,
+        738.82,
+        850000
+      ],
+      [
+        1796241600,
+        738.92,
+        740.86,
+        738.32,
+        740.05,
+        850000
+      ],
+      [
+        1796256000,
+        740.05,
+        740.93,
+        735.48,
+        735.51,
+        850000
+      ],
+      [
+        1796270400,
+        735.54,
+        740.03,
+        735.13,
+        739.53,
+        850000
+      ],
+      [
+        1796284800,
+        739.52,
+        740.01,
+        736.35,
+        736.75,
+        850000
+      ],
+      [
+        1796299200,
+        736.75,
+        738.05,
+        731.69,
+        732.5,
+        850000
+      ],
+      [
+        1796313600,
+        732.5,
+        737.38,
+        729.07,
+        736.8,
+        850000
+      ],
+      [
+        1796328000,
+        737.21,
+        740.42,
+        736.5,
+        737.49,
+        850000
+      ],
+      [
+        1796342400,
+        737.49,
+        740.57,
+        737.07,
+        738,
+        850000
+      ],
+      [
+        1796356800,
+        738.02,
+        739.51,
+        731.64,
+        732.51,
+        850000
+      ],
+      [
+        1796371200,
+        732.49,
+        734.09,
+        729.66,
+        730.86,
+        850000
+      ],
+      [
+        1796385600,
+        730.86,
+        735.51,
+        730.15,
+        734.85,
+        850000
+      ],
+      [
+        1796400000,
+        734.85,
+        737.18,
+        729.43,
+        730.85,
+        850000
+      ],
+      [
+        1796414400,
+        730.79,
+        732.19,
+        727.3,
+        728.35,
+        850000
+      ]
+    ],
+    "monero": [
+      [
+        1795824000,
+        399.2,
+        411.63,
+        398.4,
+        407.99,
+        650000
+      ],
+      [
+        1795838400,
+        407.64,
+        424.78,
+        403.04,
+        421.41,
+        650000
+      ],
+      [
+        1795852800,
+        421.42,
+        434.68,
+        415.53,
+        423.75,
+        650000
+      ],
+      [
+        1795867200,
+        423.76,
+        449.28,
+        416.61,
+        432.19,
+        650000
+      ],
+      [
+        1795881600,
+        432.39,
+        449.36,
+        424.35,
+        425.91,
+        650000
+      ],
+      [
+        1795896000,
+        425.92,
+        441.99,
+        414.71,
+        423.21,
+        650000
+      ],
+      [
+        1795910400,
+        423.12,
+        441.72,
+        416.58,
+        432.3,
+        650000
+      ],
+      [
+        1795924800,
+        432.31,
+        432.81,
+        418.06,
+        418.06,
+        650000
+      ],
+      [
+        1795939200,
+        418.03,
+        428.75,
+        409.4,
+        420.68,
+        650000
+      ],
+      [
+        1795953600,
+        420.54,
+        426.16,
+        415.19,
+        422.53,
+        650000
+      ],
+      [
+        1795968000,
+        422.81,
+        439.08,
+        418.27,
+        425.77,
+        650000
+      ],
+      [
+        1795982400,
+        425.61,
+        425.91,
+        406.55,
+        407.87,
+        650000
+      ],
+      [
+        1795996800,
+        407.87,
+        410.08,
+        401.42,
+        408.68,
+        650000
+      ],
+      [
+        1796011200,
+        408.69,
+        413.83,
+        406.68,
+        406.7,
+        650000
+      ],
+      [
+        1796025600,
+        406.7,
+        420.25,
+        404.32,
+        411.71,
+        650000
+      ],
+      [
+        1796040000,
+        411.36,
+        412.76,
+        377.62,
+        385.72,
+        650000
+      ],
+      [
+        1796054400,
+        385.76,
+        387.59,
+        372.58,
+        384.16,
+        650000
+      ],
+      [
+        1796068800,
+        383.87,
+        387.62,
+        380.87,
+        382.88,
+        650000
+      ],
+      [
+        1796083200,
+        382.96,
+        395.47,
+        379.02,
+        393.96,
+        650000
+      ],
+      [
+        1796097600,
+        393.96,
+        395.08,
+        389.88,
+        391.02,
+        650000
+      ],
+      [
+        1796112000,
+        391.01,
+        394.13,
+        389.45,
+        389.98,
+        650000
+      ],
+      [
+        1796126400,
+        390.03,
+        391.88,
+        385.62,
+        389.3,
+        650000
+      ],
+      [
+        1796140800,
+        389.25,
+        391.24,
+        382.38,
+        385.04,
+        650000
+      ],
+      [
+        1796155200,
+        385.01,
+        395.19,
+        382.04,
+        394.87,
+        650000
+      ],
+      [
+        1796169600,
+        394.87,
+        394.98,
+        383.36,
+        387.84,
+        650000
+      ],
+      [
+        1796184000,
+        387.84,
+        395.77,
+        387.84,
+        395.77,
+        650000
+      ],
+      [
+        1796198400,
+        395.66,
+        400.07,
+        390.07,
+        390.71,
+        650000
+      ],
+      [
+        1796212800,
+        390.75,
+        392.14,
+        379.06,
+        388.74,
+        650000
+      ],
+      [
+        1796227200,
+        388.73,
+        389.13,
+        379.9,
+        384.72,
+        650000
+      ],
+      [
+        1796241600,
+        384.81,
+        386.28,
+        382.01,
+        385.95,
+        650000
+      ],
+      [
+        1796256000,
+        385.98,
+        402.48,
+        385.98,
+        388.45,
+        650000
+      ],
+      [
+        1796270400,
+        388.37,
+        395.06,
+        388.08,
+        393.2,
+        650000
+      ],
+      [
+        1796284800,
+        393.18,
+        394.13,
+        359.04,
+        359.04,
+        650000
+      ],
+      [
+        1796299200,
+        357.95,
+        361.55,
+        337.82,
+        338.02,
+        650000
+      ],
+      [
+        1796313600,
+        337.96,
+        351.1,
+        329.99,
+        350.27,
+        650000
+      ],
+      [
+        1796328000,
+        350.2,
+        354.82,
+        347.04,
+        349.65,
+        650000
+      ],
+      [
+        1796342400,
+        349.62,
+        366.01,
+        349.62,
+        358.24,
+        650000
+      ],
+      [
+        1796356800,
+        358.42,
+        362.53,
+        350.4,
+        350.76,
+        650000
+      ],
+      [
+        1796371200,
+        350.75,
+        355.94,
+        349.07,
+        349.56,
+        650000
+      ],
+      [
+        1796385600,
+        349.6,
+        349.64,
+        336.53,
+        336.66,
+        650000
+      ],
+      [
+        1796400000,
+        336.67,
+        347.19,
+        316.84,
+        318.17,
+        650000
+      ],
+      [
+        1796414400,
+        318.07,
+        331.3,
+        314.2,
+        320.09,
+        650000
+      ]
+    ]
+  }
+}
